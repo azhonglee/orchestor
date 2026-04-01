@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+from importlib.metadata import PackageNotFoundError, version
+
+from .api import Symphony
+from .event_stream import SymphonyEventStream
+from .init_runner import InitRunner
+from .phase_runner import PhaseRunner
+from .plan_parser import extract_frontmatter, parse_plan, parse_plan_file, parse_tasks
+from .session_runner import run_phase_step_session, run_plan_session
+from .transports import CLITransport, WSTransport
+from .types import (
+    MustHaveArtifact,
+    MustHaveKeyLink,
+    MustHaves,
+    ParsedPlan,
+    PhaseStepType,
+    PhaseType,
+    PlanFrontmatter,
+    PlanResult,
+    PlanResultError,
+    PlanTask,
+    SessionOptions,
+    SessionUsage,
+    SymphonyEvent,
+    SymphonyEventType,
+    TransportHandler,
+)
+
+try:
+    __version__ = version("symphony-local")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
+
+__all__ = [
+    "CLITransport",
+    "InitRunner",
+    "MustHaveArtifact",
+    "MustHaveKeyLink",
+    "MustHaves",
+    "ParsedPlan",
+    "PhaseRunner",
+    "PhaseStepType",
+    "PhaseType",
+    "PlanFrontmatter",
+    "PlanResult",
+    "PlanResultError",
+    "PlanTask",
+    "SessionOptions",
+    "SessionUsage",
+    "Symphony",
+    "SymphonyEvent",
+    "SymphonyEventStream",
+    "SymphonyEventType",
+    "TransportHandler",
+    "WSTransport",
+    "__version__",
+    "extract_frontmatter",
+    "parse_plan",
+    "parse_plan_file",
+    "parse_tasks",
+    "run_phase_step_session",
+    "run_plan_session",
+]

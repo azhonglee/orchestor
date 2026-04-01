@@ -1,0 +1,65 @@
+node_modules/
+.DS_Store
+TO-DOS.md
+CLAUDE.md
+/research.claude/
+commands.html
+
+# Local test installs
+.claude/
+
+# Build artifacts (committed to npm, not git)
+hooks/dist/
+
+# Coverage artifacts
+coverage/
+
+# Animation assets
+animation/
+*.gif
+
+# Internal planning documents
+reports/
+RAILROAD_ARCHITECTURE.md
+.planning/
+analysis/
+docs/Symphony-MASTER-ARCHITECTURE.md
+docs/Symphony-RUST-IMPLEMENTATION-GUIDE.md
+docs/Symphony-SYSTEM-SPECIFICATION.md
+gaps.md
+improve.md
+philosophy.md
+
+# Installed skills
+.github/agents/symphony-*
+.github/skills/symphony-*
+.github/symphony/*
+.github/skills/symphony
+.github/copilot-instructions.md
+.bg-shell/
+
+# ── Symphony baseline (auto-generated) ──
+.symphony
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+.env
+.env.*
+!.env.example
+.next/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+target/
+vendor/
+*.log
+.cache/
+tmp/
+.worktrees/
