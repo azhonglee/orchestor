@@ -9,12 +9,12 @@
 - 提取标志（以 `--` 为前缀）
 - 剩余文本为描述（用于 insert/add 命令）
 
-## 使用 python -m symphony
+## 使用 python -m orchestrator
 
 `find-phase` 命令一步完成规范化和验证：
 
 ```bash
-PHASE_INFO=$(python -m symphony find-phase "${PHASE}")
+PHASE_INFO=$(python -m orchestrator find-phase "${PHASE}")
 ```
 
 返回 JSON 包含：
@@ -45,7 +45,7 @@ fi
 使用 `roadmap get-phase` 验证阶段存在：
 
 ```bash
-PHASE_CHECK=$(python -m symphony roadmap get-phase "${PHASE}")
+PHASE_CHECK=$(python -m orchestrator roadmap get-phase "${PHASE}")
 if [ "$(printf '%s\n' "$PHASE_CHECK" | jq -r '.found')" = "false" ]; then
   echo "ERROR: Phase ${PHASE} not found in roadmap"
   exit 1
@@ -57,5 +57,5 @@ fi
 使用 `find-phase` 进行目录查找：
 
 ```bash
-PHASE_DIR=$(python -m symphony find-phase "${PHASE}" --raw)
+PHASE_DIR=$(python -m orchestrator find-phase "${PHASE}" --raw)
 ```

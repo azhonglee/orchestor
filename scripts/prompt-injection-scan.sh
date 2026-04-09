@@ -72,8 +72,8 @@ ALLOWLIST=(
   'tests/security-scan.test.cjs'
   'tests/security.test.cjs'
   'tests/prompt-injection-scan.test.cjs'
-  'symphony/bin/lib/security.cjs'
-  'hooks/symphony-prompt-guard.js'
+  'orchestrator/bin/lib/security.cjs'
+  'hooks/orchestrator-prompt-guard.js'
   'SECURITY.md'
 )
 

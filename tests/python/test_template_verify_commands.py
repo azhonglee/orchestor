@@ -3,13 +3,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from symphony.frontmatter import cmd_frontmatter_merge
-from symphony.frontmatter import cmd_frontmatter_get
-from symphony.frontmatter import cmd_frontmatter_set
-from symphony.frontmatter import cmd_frontmatter_validate
-from symphony.frontmatter import extract_frontmatter
-from symphony.template import cmd_template_fill
-from symphony.template import cmd_template_select
+from orchestrator.frontmatter import cmd_frontmatter_merge
+from orchestrator.frontmatter import cmd_frontmatter_get
+from orchestrator.frontmatter import cmd_frontmatter_set
+from orchestrator.frontmatter import cmd_frontmatter_validate
+from orchestrator.frontmatter import extract_frontmatter
+from orchestrator.template import cmd_template_fill
+from orchestrator.template import cmd_template_select
 
 
 def _write_phase_fixture(tmp_path: Path) -> Path:

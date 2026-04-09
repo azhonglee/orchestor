@@ -1,13 +1,13 @@
-# Contributing to Symphony
+# Contributing to Orchestrator
 
-Symphony is now a Codex-only, Python-based workflow repository. The contribution guide needs to match that boundary: preserve the `.planning/` contract, keep command/workflow behavior aligned, and avoid reintroducing removed multi-runtime packaging paths.
+Orchestrator is now a Codex-only, Python-based workflow repository. The contribution guide needs to match that boundary: preserve the `.planning/` contract, keep command/workflow behavior aligned, and avoid reintroducing removed multi-runtime packaging paths.
 
 ## Getting Started
 
 ```bash
 # Clone the repo
-git clone https://github.com/symphony-build/symphony.git
-cd symphony
+git clone https://github.com/orchestrator-build/orchestrator.git
+cd orchestrator
 
 # Use Python 3.12+
 python3 --version
@@ -20,13 +20,13 @@ python3 -m pip install pytest
 
 # Sanity checks
 pytest
-python3 -m symphony --help
+python3 -m orchestrator --help
 ```
 
 ## Project Boundaries
 
-- **Python runtime only** — runtime code lives under `src/symphony/` and `src/symphony_sdk/`
-- **Markdown orchestration stays first-class** — `commands/symphony/*.md`, `symphony/workflows/*.md`, and `agents/*.md` define the user-facing workflow model
+- **Python runtime only** — runtime code lives under `src/orchestrator/` and `src/oct_sdk/`
+- **Markdown orchestration stays first-class** — `commands/orchestrator/*.md`, `orchestrator/workflows/*.md`, and `agents/*.md` define the user-facing workflow model
 - **`.planning/` is a compatibility boundary** — do not change artifact names, directory layout, or semantics without an explicit migration plan
 - **No multi-runtime revival** — do not add Node packaging, old `.cjs` command paths, or documentation for removed runtimes
 
@@ -56,7 +56,7 @@ When adding or changing behavior:
 
 - add or update tests in `tests/python/`
 - prefer `tmp_path` and isolated filesystem fixtures over shared state
-- test the public CLI contract with `python -m symphony ...` when the user-facing interface changes
+- test the public CLI contract with `python -m orchestrator ...` when the user-facing interface changes
 - keep assertions explicit and behavior-focused
 
 ## Code Style
@@ -70,10 +70,10 @@ When adding or changing behavior:
 ## File Map
 
 ```text
-src/symphony/           Core CLI/runtime implementation
-src/symphony_sdk/       SDK-facing helpers and transports
-commands/symphony/      Codex command entrypoints
-symphony/workflows/     Workflow orchestration markdown
+src/orchestrator/           Core CLI/runtime implementation
+src/oct_sdk/       SDK-facing helpers and transports
+commands/orchestrator/      Codex command entrypoints
+orchestrator/workflows/     Workflow orchestration markdown
 agents/                 Specialized agent contracts
 tests/python/           Pytest suite
 docs/                   Maintained English and localized documentation
@@ -85,7 +85,7 @@ scripts/install.*       Local/global installer entrypoints
 - **One concern per PR** — keep review scope tight
 - **No drive-by edits** — avoid unrelated formatting or mechanical rewrites
 - **Update docs with behavior changes** — stale docs are regressions in this repo
-- **Run verification before opening the PR** — at minimum `pytest` and `python3 -m symphony --help`
+- **Run verification before opening the PR** — at minimum `pytest` and `python3 -m orchestrator --help`
 
 ## Documentation Fixes
 

@@ -1,0 +1,12 @@
+---
+name: oct:set-profile
+description: Switch model profile for Orchestrator agents (quality/balanced/budget/inherit)
+argument-hint: <profile (quality|balanced|budget|inherit)>
+model: haiku
+allowed-tools:
+  - Bash
+---
+
+Show the following output to the user verbatim, with no extra commentary:
+
+!`node "$HOME/.codex/orchestrator/bin/orchestrator-tools.cjs" config-set-model-profile $ARGUMENTS --raw`

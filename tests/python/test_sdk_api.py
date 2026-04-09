@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-import symphony_sdk
-from symphony_sdk import CLITransport, Symphony, parse_plan, parse_plan_file
-from symphony_sdk.__main__ import run_cli
+import oct_sdk
+from oct_sdk import CLITransport, Orchestrator, parse_plan, parse_plan_file
+from oct_sdk.__main__ import run_cli
 
 
 FULL_PLAN = """---
@@ -41,8 +41,8 @@ Implement complete User feature as vertical slice.
 </objective>
 
 <execution_context>
-@~/.codex/symphony/workflows/execute-plan.md
-@~/.codex/symphony/templates/summary.md
+@~/.codex/orchestrator/workflows/execute-plan.md
+@~/.codex/orchestrator/templates/summary.md
 </execution_context>
 
 <context>
@@ -77,11 +77,11 @@ Implement complete User feature as vertical slice.
 
 
 def test_package_exports_public_sdk_surface() -> None:
-    assert symphony_sdk.Symphony is Symphony
-    assert symphony_sdk.parse_plan is parse_plan
-    assert symphony_sdk.parse_plan_file is parse_plan_file
-    assert symphony_sdk.CLITransport is CLITransport
-    assert hasattr(symphony_sdk, "SymphonyEventStream")
+    assert oct_sdk.Orchestrator is Orchestrator
+    assert oct_sdk.parse_plan is parse_plan
+    assert oct_sdk.parse_plan_file is parse_plan_file
+    assert oct_sdk.CLITransport is CLITransport
+    assert hasattr(oct_sdk, "OrchestratorEventStream")
 
 
 def test_parse_plan_ports_core_typescript_behavior() -> None:
@@ -109,8 +109,8 @@ def test_parse_plan_ports_core_typescript_behavior() -> None:
     assert parsed.frontmatter.must_haves.key_links[0].pattern == "fetch.*api/chat"
     assert parsed.objective == "Implement complete User feature as vertical slice."
     assert parsed.execution_context == [
-        "~/.codex/symphony/workflows/execute-plan.md",
-        "~/.codex/symphony/templates/summary.md",
+        "~/.codex/orchestrator/workflows/execute-plan.md",
+        "~/.codex/orchestrator/templates/summary.md",
     ]
     assert parsed.context_refs == [
         ".planning/PROJECT.md",
@@ -138,8 +138,8 @@ def test_parse_plan_file_reads_from_disk(tmp_path: Path) -> None:
     assert parsed.tasks[0].name == "Task 1: Create User model"
 
 
-def test_symphony_event_registration_forwards_to_stream() -> None:
-    sdk = Symphony(project_dir=".")
+def test_orchestrator_event_registration_forwards_to_stream() -> None:
+    sdk = Orchestrator(project_dir=".")
     seen: list[dict[str, object]] = []
 
     sdk.on_event(seen.append)
@@ -169,7 +169,7 @@ def test_run_cli_prints_help() -> None:
     exit_code = run_cli(["--help"], stdout=stdout, stderr=stderr)
 
     assert exit_code == 0
-    assert "usage: python -m symphony_sdk" in stdout.getvalue()
+    assert "usage: python -m oct_sdk" in stdout.getvalue()
     assert "Commands:" in stdout.getvalue()
     assert stderr.getvalue() == ""
 
@@ -177,7 +177,7 @@ def test_run_cli_prints_help() -> None:
 def test_execute_plan_placeholder_is_explicit(tmp_path: Path) -> None:
     plan_path = tmp_path / "01-01-PLAN.md"
     plan_path.write_text(FULL_PLAN, encoding="utf-8")
-    sdk = Symphony(project_dir=tmp_path)
+    sdk = Orchestrator(project_dir=tmp_path)
 
     with pytest.raises(NotImplementedError, match="runtime execution parity"):
         sdk.execute_plan(plan_path)

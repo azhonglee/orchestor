@@ -1,13 +1,13 @@
 # Git 规划提交
 
-使用 `python -m symphony` 提交规划工件，它会自动检查 `commit_docs` 配置和 gitignore 状态。
+使用 `python -m orchestrator` 提交规划工件，它会自动检查 `commit_docs` 配置和 gitignore 状态。
 
 ## 通过 CLI 提交
 
-始终使用 `python -m symphony commit` 处理 `.planning/` 文件 — 它会自动处理 `commit_docs` 和 gitignore 检查：
+始终使用 `python -m orchestrator commit` 处理 `.planning/` 文件 — 它会自动处理 `commit_docs` 和 gitignore 检查：
 
 ```bash
-python -m symphony commit "docs({scope}): {description}" --files .planning/STATE.md .planning/ROADMAP.md
+python -m orchestrator commit "docs({scope}): {description}" --files .planning/STATE.md .planning/ROADMAP.md
 ```
 
 如果 `commit_docs` 为 `false` 或 `.planning/` 被 gitignore，CLI 会返回 `skipped`（带原因）。无需手动条件检查。
@@ -17,7 +17,7 @@ python -m symphony commit "docs({scope}): {description}" --files .planning/STATE
 将 `.planning/` 文件变更合并到上次提交：
 
 ```bash
-python -m symphony commit "" --files .planning/codebase/*.md --amend
+python -m orchestrator commit "" --files .planning/codebase/*.md --amend
 ```
 
 ## 提交消息模式

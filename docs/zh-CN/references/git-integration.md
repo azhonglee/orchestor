@@ -1,5 +1,5 @@
 <overview>
-Symphony 框架的 Git 集成。
+Orchestrator 框架的 Git 集成。
 </overview>
 
 <core_principle>
@@ -29,7 +29,7 @@ git 日志应该读起来像是发布内容的变更日志，而不是规划活�
 [ -d .git ] && echo "GIT_EXISTS" || echo "NO_GIT"
 ```
 
-如果 NO_GIT：静默运行 `git init`。Symphony 项目总是有自己的仓库。
+如果 NO_GIT：静默运行 `git init`。Orchestrator 项目总是有自己的仓库。
 </git_check>
 
 <commit_formats>
@@ -51,7 +51,7 @@ Phases:
 提交内容：
 
 ```bash
-python -m symphony commit "docs: initialize [project-name] ([N] phases)" --files .planning/
+python -m orchestrator commit "docs: initialize [project-name] ([N] phases)" --files .planning/
 ```
 
 </format>
@@ -129,7 +129,7 @@ SUMMARY: .planning/phases/XX-name/{phase}-{plan}-SUMMARY.md
 提交内容：
 
 ```bash
-python -m symphony commit "docs({phase}-{plan}): complete [plan-name] plan" --files .planning/phases/XX-name/{phase}-{plan}-PLAN.md .planning/phases/XX-name/{phase}-{plan}-SUMMARY.md .planning/STATE.md .planning/ROADMAP.md
+python -m orchestrator commit "docs({phase}-{plan}): complete [plan-name] plan" --files .planning/phases/XX-name/{phase}-{plan}-PLAN.md .planning/phases/XX-name/{phase}-{plan}-SUMMARY.md .planning/STATE.md .planning/ROADMAP.md
 ```
 
 **注意：** 代码文件不包含 - 已按任务提交。
@@ -149,7 +149,7 @@ Current: [task name]
 提交内容：
 
 ```bash
-python -m symphony commit "wip: [phase-name] paused at task [X]/[Y]" --files .planning/
+python -m orchestrator commit "wip: [phase-name] paused at task [X]/[Y]" --files .planning/
 ```
 
 </format>

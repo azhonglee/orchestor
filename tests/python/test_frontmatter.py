@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from symphony.frontmatter import cmd_frontmatter_merge
-from symphony.frontmatter import cmd_frontmatter_set
-from symphony.frontmatter import extract_frontmatter
-from symphony.frontmatter import parse_must_haves_block
+from orchestrator.frontmatter import cmd_frontmatter_merge
+from orchestrator.frontmatter import cmd_frontmatter_set
+from orchestrator.frontmatter import extract_frontmatter
+from orchestrator.frontmatter import parse_must_haves_block
 
 
 def write_text(path: Path, content: str) -> None:

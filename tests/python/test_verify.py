@@ -5,22 +5,22 @@ import sys
 import types
 from pathlib import Path
 
-PACKAGE_ROOT = Path(__file__).resolve().parents[2] / "src" / "symphony"
-if "symphony" not in sys.modules:
-    package = types.ModuleType("symphony")
+PACKAGE_ROOT = Path(__file__).resolve().parents[2] / "src" / "orchestrator"
+if "orchestrator" not in sys.modules:
+    package = types.ModuleType("orchestrator")
     package.__path__ = [str(PACKAGE_ROOT)]
-    sys.modules["symphony"] = package
+    sys.modules["orchestrator"] = package
 
-from symphony.verify import cmd_validate_agents
-from symphony.verify import cmd_validate_consistency
-from symphony.verify import cmd_validate_health
-from symphony.verify import cmd_verify_artifacts
-from symphony.verify import cmd_verify_commits
-from symphony.verify import cmd_verify_key_links
-from symphony.verify import cmd_verify_references
-from symphony.verify import cmd_verify_phase_completeness
-from symphony.verify import cmd_verify_plan_structure
-from symphony.verify import cmd_verify_summary
+from orchestrator.verify import cmd_validate_agents
+from orchestrator.verify import cmd_validate_consistency
+from orchestrator.verify import cmd_validate_health
+from orchestrator.verify import cmd_verify_artifacts
+from orchestrator.verify import cmd_verify_commits
+from orchestrator.verify import cmd_verify_key_links
+from orchestrator.verify import cmd_verify_references
+from orchestrator.verify import cmd_verify_phase_completeness
+from orchestrator.verify import cmd_verify_plan_structure
+from orchestrator.verify import cmd_verify_summary
 
 
 def write_text(path: Path, content: str) -> None:
@@ -173,22 +173,22 @@ def test_validate_health_uses_codex_command_format_in_fix_messages(
     tmp_path: Path, monkeypatch
 ) -> None:
     codex_home = tmp_path / "codex-home"
-    (codex_home / "symphony").mkdir(parents=True)
-    (codex_home / "symphony" / "VERSION").write_text("1.0.0\n", encoding="utf-8")
+    (codex_home / "orchestrator").mkdir(parents=True)
+    (codex_home / "orchestrator" / "VERSION").write_text("1.0.0\n", encoding="utf-8")
     monkeypatch.setenv("CODEX_HOME", str(codex_home))
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
 
     json_text, raw_text = cmd_validate_health(tmp_path)
 
     assert raw_text is None
-    assert "$symphony-new-project" in json_text
+    assert "$oct-new-project" in json_text
 
 
 def test_validate_agents_reports_expected_and_missing(tmp_path: Path, monkeypatch) -> None:
     agents_dir = tmp_path / "agents"
     agents_dir.mkdir()
-    (agents_dir / "symphony-planner.md").write_text("# planner\n", encoding="utf-8")
-    monkeypatch.setattr("symphony.verify.REPO_ROOT", tmp_path, raising=False)
+    (agents_dir / "orchestrator-planner.md").write_text("# planner\n", encoding="utf-8")
+    monkeypatch.setattr("orchestrator.verify.REPO_ROOT", tmp_path, raising=False)
 
     json_text, raw_text = cmd_validate_agents(tmp_path, raw=True)
     assert json_text is not None
@@ -268,7 +268,7 @@ autonomous: true
 
 
 def test_verify_phase_completeness_reports_complete_and_incomplete(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     phase_dir = planning_root(tmp_path, "alpha") / "phases" / "01-discovery"
     write_text(phase_dir / "alpha-PLAN.md", "# Plan\n")
@@ -296,7 +296,7 @@ def test_validate_consistency_reports_passed_and_failed_raw_tokens(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     ws_root = planning_root(tmp_path, "alpha")
     write_text(

@@ -1,4 +1,4 @@
-# Symphony 用户指南
+# Orchestrator 用户指南
 
 工作流、故障排除和配置的详细参考。快速入门设置请参阅 [README](README.md)。
 
@@ -22,7 +22,7 @@
 ```
   ┌──────────────────────────────────────────────────┐
   │                   新建项目                        │
-  │  $symphony-new-project                                │
+  │  $oct-new-project                                │
   │  提问 -> 研究 -> 需求 -> 路线图                    │
   └─────────────────────────┬────────────────────────┘
                             │
@@ -30,19 +30,19 @@
              │      每个阶段:              │
              │                            │
              │  ┌────────────────────┐    │
-             │  │ $symphony-discuss-phase │    │  <- 锁定偏好
+             │  │ $oct-discuss-phase │    │  <- 锁定偏好
              │  └──────────┬─────────┘    │
              │             │              │
              │  ┌──────────▼─────────┐    │
-             │  │ $symphony-plan-phase    │    │  <- 研究 + 规划 + 验证
+             │  │ $oct-plan-phase    │    │  <- 研究 + 规划 + 验证
              │  └──────────┬─────────┘    │
              │             │              │
              │  ┌──────────▼─────────┐    │
-             │  │ $symphony-execute-phase │    │  <- 并行执行
+             │  │ $oct-execute-phase │    │  <- 并行执行
              │  └──────────┬─────────┘    │
              │             │              │
              │  ┌──────────▼─────────┐    │
-             │  │ $symphony-verify-work   │    │  <- 手动 UAT
+             │  │ $oct-verify-work   │    │  <- 手动 UAT
              │  └──────────┬─────────┘    │
              │             │              │
              │     下一阶段?────────────┘
@@ -50,8 +50,8 @@
              └─────────────┼──────────────┘
                             │
             ┌───────────────▼──────────────┐
-            │  $symphony-audit-milestone        │
-            │  $symphony-complete-milestone     │
+            │  $oct-audit-milestone        │
+            │  $oct-complete-milestone     │
             └───────────────┬──────────────┘
                             │
                    另一个里程碑?
@@ -59,14 +59,14 @@
                       是         否 -> 完成!
                        │
                ┌───────▼──────────────┐
-               │  $symphony-new-milestone  │
+               │  $oct-new-milestone  │
                └──────────────────────┘
 ```
 
 ### 规划代理协调
 
 ```
-  $symphony-plan-phase N
+  $oct-plan-phase N
          │
          ├── 阶段研究员 (x4 并行)
          │     ├── 技术栈研究员
@@ -99,7 +99,7 @@
 
 ### 验证架构 (Nyquist 层)
 
-在 plan-phase 研究期间，Symphony 现在在任何代码编写之前将自动化测试覆盖率映射到每个阶段需求。这确保当 Claude 的执行者提交任务时，反馈机制已经存在可以在几秒钟内验证它。
+在 plan-phase 研究期间，Orchestrator 现在在任何代码编写之前将自动化测试覆盖率映射到每个阶段需求。这确保当 Claude 的执行者提交任务时，反馈机制已经存在可以在几秒钟内验证它。
 
 研究员检测你现有的测试基础设施，将每个需求映射到特定的测试命令，并识别在实现开始之前必须创建的任何测试脚手架（波次 0 任务）。
 
@@ -107,14 +107,14 @@
 
 **输出：** `{阶段}-VALIDATION.md` —— 阶段的反馈契约。
 
-**禁用：** 在 `$symphony-settings` 中设置 `workflow.nyquist_validation: false`，用于测试基础设施不是重点的快速原型阶段。
+**禁用：** 在 `$oct-settings` 中设置 `workflow.nyquist_validation: false`，用于测试基础设施不是重点的快速原型阶段。
 
-### 追溯验证 (`$symphony-validate-phase`)
+### 追溯验证 (`$oct-validate-phase`)
 
 对于在 Nyquist 验证存在之前执行的阶段，或只有传统测试套件的现有代码库，追溯审计并填补覆盖缺口：
 
 ```
-  $symphony-validate-phase N
+  $oct-validate-phase N
          |
          +-- 检测状态 (VALIDATION.md 存在? SUMMARY.md 存在?)
          |
@@ -134,12 +134,12 @@
 
 审计器从不修改实现代码 —— 只修改测试文件和 VALIDATION.md。如果测试发现实现 bug，它会标记为升级让你处理。
 
-**何时使用：** 在启用了 Nyquist 之前规划的阶段执行后，或在 `$symphony-audit-milestone` 发现 Nyquist 合规缺口后。
+**何时使用：** 在启用了 Nyquist 之前规划的阶段执行后，或在 `$oct-audit-milestone` 发现 Nyquist 合规缺口后。
 
 ### 执行波次协调
 
 ```
-  $symphony-execute-phase N
+  $oct-execute-phase N
          │
          ├── 分析计划依赖
          │
@@ -154,13 +154,13 @@
                └── 根据阶段目标检查代码库
                      │
                      ├── 通过 -> VERIFICATION.md (成功)
-                     └── 失败 -> 问题记录到 $symphony-verify-work
+                     └── 失败 -> 问题记录到 $oct-verify-work
 ```
 
 ### 现有代码库工作流
 
 ```
-  $symphony-map-codebase
+  $oct-map-codebase
          │
          ├── 技术栈映射器     -> codebase/STACK.md
          ├── 架构映射器      -> codebase/ARCHITECTURE.md
@@ -168,7 +168,7 @@
          └── 关注点映射器   -> codebase/CONCERNS.md
                 │
         ┌───────▼──────────┐
-        │ $symphony-new-project │  <- 问题聚焦于你正在添加的内容
+        │ $oct-new-project │  <- 问题聚焦于你正在添加的内容
         └──────────────────┘
 ```
 
@@ -180,56 +180,56 @@
 
 | 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `$symphony-new-project` | 完整项目初始化：提问、研究、需求、路线图 | 新项目开始时 |
-| `$symphony-new-project --auto @idea.md` | 从文档自动初始化 | 有现成的 PRD 或想法文档 |
-| `$symphony-discuss-phase [N]` | 捕获实现决策 | 规划前，塑造构建方式 |
-| `$symphony-plan-phase [N]` | 研究 + 规划 + 验证 | 执行阶段前 |
-| `$symphony-execute-phase <N>` | 在并行波次中执行所有计划 | 规划完成后 |
-| `$symphony-verify-work [N]` | 带自动诊断的手动 UAT | 执行完成后 |
-| `$symphony-audit-milestone` | 验证里程碑达到其完成定义 | 完成里程碑前 |
-| `$symphony-complete-milestone` | 归档里程碑，标记发布 | 所有阶段已验证 |
-| `$symphony-new-milestone [name]` | 开始下一个版本周期 | 完成里程碑后 |
+| `$oct-new-project` | 完整项目初始化：提问、研究、需求、路线图 | 新项目开始时 |
+| `$oct-new-project --auto @idea.md` | 从文档自动初始化 | 有现成的 PRD 或想法文档 |
+| `$oct-discuss-phase [N]` | 捕获实现决策 | 规划前，塑造构建方式 |
+| `$oct-plan-phase [N]` | 研究 + 规划 + 验证 | 执行阶段前 |
+| `$oct-execute-phase <N>` | 在并行波次中执行所有计划 | 规划完成后 |
+| `$oct-verify-work [N]` | 带自动诊断的手动 UAT | 执行完成后 |
+| `$oct-audit-milestone` | 验证里程碑达到其完成定义 | 完成里程碑前 |
+| `$oct-complete-milestone` | 归档里程碑，标记发布 | 所有阶段已验证 |
+| `$oct-new-milestone [name]` | 开始下一个版本周期 | 完成里程碑后 |
 
 ### 导航
 
 | 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `$symphony-progress` | 显示状态和下一步 | 任何时候 -- "我在哪?" |
-| `$symphony-resume-work` | 从上次会话恢复完整上下文 | 开始新会话 |
-| `$symphony-pause-work` | 保存上下文交接 | 阶段中途停止 |
-| `$symphony-help` | 显示所有命令 | 快速参考 |
-| `$symphony-update` | 更新 Symphony 并预览变更日志 | 检查新版本 |
-| `$symphony-join-discord` | 打开 Discord 社区邀请 | 问题或社区 |
+| `$oct-progress` | 显示状态和下一步 | 任何时候 -- "我在哪?" |
+| `$oct-resume-work` | 从上次会话恢复完整上下文 | 开始新会话 |
+| `$oct-pause-work` | 保存上下文交接 | 阶段中途停止 |
+| `$oct-help` | 显示所有命令 | 快速参考 |
+| `$oct-update` | 更新 Orchestrator 并预览变更日志 | 检查新版本 |
+| `$oct-join-discord` | 打开 Discord 社区邀请 | 问题或社区 |
 
 ### 阶段管理
 
 | 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `$symphony-add-phase` | 向路线图追加新阶段 | 初始规划后范围增长 |
-| `$symphony-insert-phase [N]` | 插入紧急工作（小数编号） | 里程碑中途紧急修复 |
-| `$symphony-remove-phase [N]` | 删除未来阶段并重新编号 | 移除某个功能 |
-| `$symphony-list-phase-assumptions [N]` | 预览 Claude 的预期方法 | 规划前，验证方向 |
-| `$symphony-plan-milestone-gaps` | 为审计缺口创建阶段 | 审计发现缺失项后 |
-| `$symphony-research-phase [N]` | 仅深度生态研究 | 复杂或不熟悉的领域 |
+| `$oct-add-phase` | 向路线图追加新阶段 | 初始规划后范围增长 |
+| `$oct-insert-phase [N]` | 插入紧急工作（小数编号） | 里程碑中途紧急修复 |
+| `$oct-remove-phase [N]` | 删除未来阶段并重新编号 | 移除某个功能 |
+| `$oct-list-phase-assumptions [N]` | 预览 Claude 的预期方法 | 规划前，验证方向 |
+| `$oct-plan-milestone-gaps` | 为审计缺口创建阶段 | 审计发现缺失项后 |
+| `$oct-research-phase [N]` | 仅深度生态研究 | 复杂或不熟悉的领域 |
 
 ### 现有代码库和工具
 
 | 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `$symphony-map-codebase` | 分析现有代码库 | 在现有代码上运行 `$symphony-new-project` 之前 |
-| `$symphony-quick` | 带 Symphony 保证的临时任务 | Bug 修复、小功能、配置更改 |
-| `$symphony-debug [desc]` | 带持久状态的系统化调试 | 出问题时 |
-| `$symphony-add-todo [desc]` | 捕获想法留待后用 | 会话期间想到什么 |
-| `$symphony-check-todos` | 列出待处理事项 | 查看捕获的想法 |
-| `$symphony-settings` | 配置工作流开关和模型配置 | 更改模型、切换代理 |
-| `$symphony-set-profile <profile>` | 快速切换配置 | 更改成本/质量权衡 |
-| `$symphony-reapply-patches` | 更新后恢复本地修改 | 如果你有本地编辑，在 `$symphony-update` 后 |
+| `$oct-map-codebase` | 分析现有代码库 | 在现有代码上运行 `$oct-new-project` 之前 |
+| `$oct-quick` | 带 Orchestrator 保证的临时任务 | Bug 修复、小功能、配置更改 |
+| `$oct-debug [desc]` | 带持久状态的系统化调试 | 出问题时 |
+| `$oct-add-todo [desc]` | 捕获想法留待后用 | 会话期间想到什么 |
+| `$oct-check-todos` | 列出待处理事项 | 查看捕获的想法 |
+| `$oct-settings` | 配置工作流开关和模型配置 | 更改模型、切换代理 |
+| `$oct-set-profile <profile>` | 快速切换配置 | 更改成本/质量权衡 |
+| `$oct-reapply-patches` | 更新后恢复本地修改 | 如果你有本地编辑，在 `$oct-update` 后 |
 
 ---
 
 ## 配置参考
 
-Symphony 在 `.planning/config.json` 中存储项目设置。在 `$symphony-new-project` 期间配置或稍后用 `$symphony-settings` 更新。
+Orchestrator 在 `.planning/config.json` 中存储项目设置。在 `$oct-new-project` 期间配置或稍后用 `$oct-settings` 更新。
 
 ### 完整 config.json 模式
 
@@ -250,8 +250,8 @@ Symphony 在 `.planning/config.json` 中存储项目设置。在 `$symphony-new-
   },
   "git": {
     "branching_strategy": "none",
-    "phase_branch_template": "symphony/phase-{phase}-{slug}",
-    "milestone_branch_template": "symphony/{milestone}-{slug}"
+    "phase_branch_template": "orchestrator/phase-{phase}-{slug}",
+    "milestone_branch_template": "orchestrator/{milestone}-{slug}"
   }
 }
 ```
@@ -289,8 +289,8 @@ Symphony 在 `.planning/config.json` 中存储项目设置。在 `$symphony-new-
 | 设置 | 选项 | 默认值 | 控制内容 |
 |---------|---------|---------|------------------|
 | `git.branching_strategy` | `none`, `phase`, `milestone` | `none` | 何时以及如何创建分支 |
-| `git.phase_branch_template` | 模板字符串 | `symphony/phase-{phase}-{slug}` | 阶段策略的分支名 |
-| `git.milestone_branch_template` | 模板字符串 | `symphony/{milestone}-{slug}` | 里程碑策略的分支名 |
+| `git.phase_branch_template` | 模板字符串 | `orchestrator/phase-{phase}-{slug}` | 阶段策略的分支名 |
+| `git.milestone_branch_template` | 模板字符串 | `orchestrator/{milestone}-{slug}` | 里程碑策略的分支名 |
 
 **分支策略说明：**
 
@@ -306,17 +306,17 @@ Symphony 在 `.planning/config.json` 中存储项目设置。在 `$symphony-new-
 
 | 代理 | `quality` | `balanced` | `budget` |
 |-------|-----------|------------|----------|
-| symphony-planner | Opus | Opus | Sonnet |
-| symphony-roadmapper | Opus | Sonnet | Sonnet |
-| symphony-executor | Opus | Sonnet | Sonnet |
-| symphony-phase-researcher | Opus | Sonnet | Haiku |
-| symphony-project-researcher | Opus | Sonnet | Haiku |
-| symphony-research-synthesizer | Sonnet | Sonnet | Haiku |
-| symphony-debugger | Opus | Sonnet | Sonnet |
-| symphony-codebase-mapper | Sonnet | Haiku | Haiku |
-| symphony-verifier | Sonnet | Sonnet | Haiku |
-| symphony-plan-checker | Sonnet | Sonnet | Haiku |
-| symphony-integration-checker | Sonnet | Sonnet | Haiku |
+| orchestrator-planner | Opus | Opus | Sonnet |
+| orchestrator-roadmapper | Opus | Sonnet | Sonnet |
+| orchestrator-executor | Opus | Sonnet | Sonnet |
+| orchestrator-phase-researcher | Opus | Sonnet | Haiku |
+| orchestrator-project-researcher | Opus | Sonnet | Haiku |
+| orchestrator-research-synthesizer | Sonnet | Sonnet | Haiku |
+| orchestrator-debugger | Opus | Sonnet | Sonnet |
+| orchestrator-codebase-mapper | Sonnet | Haiku | Haiku |
+| orchestrator-verifier | Sonnet | Sonnet | Haiku |
+| orchestrator-plan-checker | Sonnet | Sonnet | Haiku |
+| orchestrator-integration-checker | Sonnet | Sonnet | Haiku |
 
 **配置理念：**
 - **quality** —— 所有决策代理使用 Opus，只读验证使用 Sonnet。有配额可用且工作关键时使用。
@@ -331,56 +331,56 @@ Symphony 在 `.planning/config.json` 中存储项目设置。在 `$symphony-new-
 
 ```bash
 claude --dangerously-skip-permissions
-$symphony-new-project            # 回答问题，配置，批准路线图
+$oct-new-project            # 回答问题，配置，批准路线图
 /clear
-$symphony-discuss-phase 1        # 锁定你的偏好
-$symphony-plan-phase 1           # 研究 + 规划 + 验证
-$symphony-execute-phase 1        # 并行执行
-$symphony-verify-work 1          # 手动 UAT
+$oct-discuss-phase 1        # 锁定你的偏好
+$oct-plan-phase 1           # 研究 + 规划 + 验证
+$oct-execute-phase 1        # 并行执行
+$oct-verify-work 1          # 手动 UAT
 /clear
-$symphony-discuss-phase 2        # 对每个阶段重复
+$oct-discuss-phase 2        # 对每个阶段重复
 ...
-$symphony-audit-milestone        # 检查所有内容已发布
-$symphony-complete-milestone     # 归档，标记，完成
+$oct-audit-milestone        # 检查所有内容已发布
+$oct-complete-milestone     # 归档，标记，完成
 ```
 
 ### 从现有文档创建新项目
 
 ```bash
-$symphony-new-project --auto @prd.md   # 从你的文档自动运行研究/需求/路线图
+$oct-new-project --auto @prd.md   # 从你的文档自动运行研究/需求/路线图
 /clear
-$symphony-discuss-phase 1               # 从这里开始正常流程
+$oct-discuss-phase 1               # 从这里开始正常流程
 ```
 
 ### 现有代码库
 
 ```bash
-$symphony-map-codebase           # 分析现有内容（并行代理）
-$symphony-new-project            # 问题聚焦于你正在添加的内容
+$oct-map-codebase           # 分析现有内容（并行代理）
+$oct-new-project            # 问题聚焦于你正在添加的内容
 # （从这里开始正常阶段工作流）
 ```
 
 ### 快速 Bug 修复
 
 ```bash
-$symphony-quick
+$oct-quick
 > "修复移动端 Safari 上登录按钮无响应的问题"
 ```
 
 ### 中断后恢复
 
 ```bash
-$symphony-progress               # 查看你停在哪和接下来做什么
+$oct-progress               # 查看你停在哪和接下来做什么
 # 或
-$symphony-resume-work            # 从上次会话完整恢复上下文
+$oct-resume-work            # 从上次会话完整恢复上下文
 ```
 
 ### 准备发布
 
 ```bash
-$symphony-audit-milestone        # 检查需求覆盖率，检测存根
-$symphony-plan-milestone-gaps    # 如果审计发现缺口，创建阶段来填补
-$symphony-complete-milestone     # 归档，标记，完成
+$oct-audit-milestone        # 检查需求覆盖率，检测存根
+$oct-plan-milestone-gaps    # 如果审计发现缺口，创建阶段来填补
+$oct-complete-milestone     # 归档，标记，完成
 ```
 
 ### 速度与质量预设
@@ -394,11 +394,11 @@ $symphony-complete-milestone     # 归档，标记，完成
 ### 里程碑中途范围变更
 
 ```bash
-$symphony-add-phase              # 向路线图追加新阶段
+$oct-add-phase              # 向路线图追加新阶段
 # 或
-$symphony-insert-phase 3         # 在阶段 3 和 4 之间插入紧急工作
+$oct-insert-phase 3         # 在阶段 3 和 4 之间插入紧急工作
 # 或
-$symphony-remove-phase 7         # 移除阶段 7 并重新编号
+$oct-remove-phase 7         # 移除阶段 7 并重新编号
 ```
 
 ---
@@ -407,15 +407,15 @@ $symphony-remove-phase 7         # 移除阶段 7 并重新编号
 
 ### "项目已初始化"
 
-你运行了 `$symphony-new-project` 但 `.planning/PROJECT.md` 已存在。这是安全检查。如果你想重新开始，先删除 `.planning/` 目录。
+你运行了 `$oct-new-project` 但 `.planning/PROJECT.md` 已存在。这是安全检查。如果你想重新开始，先删除 `.planning/` 目录。
 
 ### 长会话期间上下文退化
 
-在主要命令之间清除上下文窗口：Claude Code 中的 `/clear`。Symphony 设计围绕全新上下文 —— 每个子代理获得干净的 200K 窗口。如果主会话质量下降，清除并使用 `$symphony-resume-work` 或 `$symphony-progress` 恢复状态。
+在主要命令之间清除上下文窗口：Claude Code 中的 `/clear`。Orchestrator 设计围绕全新上下文 —— 每个子代理获得干净的 200K 窗口。如果主会话质量下降，清除并使用 `$oct-resume-work` 或 `$oct-progress` 恢复状态。
 
 ### 计划看起来错误或不一致
 
-在规划前运行 `$symphony-discuss-phase [N]`。大多数计划质量问题来自 Claude 做出了 `CONTEXT.md` 本可以防止的假设。你也可以运行 `$symphony-list-phase-assumptions [N]` 在提交计划前查看 Claude 打算做什么。
+在规划前运行 `$oct-discuss-phase [N]`。大多数计划质量问题来自 Claude 做出了 `CONTEXT.md` 本可以防止的假设。你也可以运行 `$oct-list-phase-assumptions [N]` 在提交计划前查看 Claude 打算做什么。
 
 ### 执行失败或产生存根
 
@@ -423,27 +423,27 @@ $symphony-remove-phase 7         # 移除阶段 7 并重新编号
 
 ### 忘记你在哪里
 
-运行 `$symphony-progress`。它读取所有状态文件，准确告诉你位置和下一步。
+运行 `$oct-progress`。它读取所有状态文件，准确告诉你位置和下一步。
 
 ### 执行后需要更改某些内容
 
-不要重新运行 `$symphony-execute-phase`。使用 `$symphony-quick` 进行针对性修复，或用 `$symphony-verify-work` 通过 UAT 系统识别和修复问题。
+不要重新运行 `$oct-execute-phase`。使用 `$oct-quick` 进行针对性修复，或用 `$oct-verify-work` 通过 UAT 系统识别和修复问题。
 
 ### 模型成本太高
 
-切换到 budget 配置：`$symphony-set-profile budget`。如果领域对你（或 Claude）熟悉，通过 `$symphony-settings` 禁用研究和计划检查代理。
+切换到 budget 配置：`$oct-set-profile budget`。如果领域对你（或 Claude）熟悉，通过 `$oct-settings` 禁用研究和计划检查代理。
 
 ### 处理敏感/私有项目
 
-在 `$symphony-new-project` 期间或通过 `$symphony-settings` 设置 `commit_docs: false`。将 `.planning/` 添加到 `.gitignore`。规划工件保留在本地，从不接触 git。
+在 `$oct-new-project` 期间或通过 `$oct-settings` 设置 `commit_docs: false`。将 `.planning/` 添加到 `.gitignore`。规划工件保留在本地，从不接触 git。
 
-### Symphony 更新覆盖了我的本地更改
+### Orchestrator 更新覆盖了我的本地更改
 
-从 v1.17 开始，安装程序将本地修改的文件备份到 `symphony-local-patches/`。运行 `$symphony-reapply-patches` 将你的更改合并回来。
+从 v1.17 开始，安装程序将本地修改的文件备份到 `orchestrator-local-patches/`。运行 `$oct-reapply-patches` 将你的更改合并回来。
 
 ### 子代理似乎失败但工作已完成
 
-存在 Claude Code 分类 bug 的已知解决方法。Symphony 的编排器（execute-phase、quick）在报告失败前抽查实际输出。如果你看到失败消息但提交已创建，检查 `git log` —— 工作可能已成功。
+存在 Claude Code 分类 bug 的已知解决方法。Orchestrator 的编排器（execute-phase、quick）在报告失败前抽查实际输出。如果你看到失败消息但提交已创建，检查 `git log` —— 工作可能已成功。
 
 ---
 
@@ -451,21 +451,21 @@ $symphony-remove-phase 7         # 移除阶段 7 并重新编号
 
 | 问题 | 解决方案 |
 |---------|----------|
-| 丢失上下文 / 新会话 | `$symphony-resume-work` 或 `$symphony-progress` |
+| 丢失上下文 / 新会话 | `$oct-resume-work` 或 `$oct-progress` |
 | 阶段出错 | `git revert` 阶段提交，然后重新规划 |
-| 需要更改范围 | `$symphony-add-phase`、`$symphony-insert-phase` 或 `$symphony-remove-phase` |
-| 里程碑审计发现缺口 | `$symphony-plan-milestone-gaps` |
-| 出问题了 | `$symphony-debug "描述"` |
-| 快速针对性修复 | `$symphony-quick` |
-| 计划与你的愿景不符 | `$symphony-discuss-phase [N]` 然后重新规划 |
-| 成本过高 | `$symphony-set-profile budget` 和 `$symphony-settings` 关闭代理 |
-| 更新破坏了本地更改 | `$symphony-reapply-patches` |
+| 需要更改范围 | `$oct-add-phase`、`$oct-insert-phase` 或 `$oct-remove-phase` |
+| 里程碑审计发现缺口 | `$oct-plan-milestone-gaps` |
+| 出问题了 | `$oct-debug "描述"` |
+| 快速针对性修复 | `$oct-quick` |
+| 计划与你的愿景不符 | `$oct-discuss-phase [N]` 然后重新规划 |
+| 成本过高 | `$oct-set-profile budget` 和 `$oct-settings` 关闭代理 |
+| 更新破坏了本地更改 | `$oct-reapply-patches` |
 
 ---
 
 ## 项目文件结构
 
-供参考，这是 Symphony 在你的项目中创建的内容：
+供参考，这是 Orchestrator 在你的项目中创建的内容：
 
 ```
 .planning/
@@ -475,13 +475,13 @@ $symphony-remove-phase 7         # 移除阶段 7 并重新编号
   STATE.md                # 决策、阻塞项、会话记忆
   config.json             # 工作流配置
   MILESTONES.md           # 已完成里程碑归档
-  research/               # 来自 $symphony-new-project 的领域研究
+  research/               # 来自 $oct-new-project 的领域研究
   todos/
     pending/              # 等待处理的捕获想法
     done/                 # 已完成的待办事项
   debug/                  # 活跃调试会话
     resolved/             # 已归档的调试会话
-  codebase/               # 现有代码库映射（来自 $symphony-map-codebase）
+  codebase/               # 现有代码库映射（来自 $oct-map-codebase）
   phases/
     XX-phase-name/
       XX-YY-PLAN.md       # 原子执行计划

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Release monitor for symphony-build/symphony
+# Release monitor for orchestrator-build/orchestrator
 # Checks every 15 minutes, writes new release info to a signal file
 
-REPO="symphony-build/symphony"
-SIGNAL_FILE="/tmp/symphony-new-release.json"
-STATE_FILE="/tmp/symphony-monitor-last-tag"
-LOG_FILE="/tmp/symphony-monitor.log"
+REPO="orchestrator-build/orchestrator"
+SIGNAL_FILE="/tmp/orchestrator-new-release.json"
+STATE_FILE="/tmp/orchestrator-monitor-last-tag"
+LOG_FILE="/tmp/orchestrator-monitor.log"
 
 # Initialize with current latest
 echo "v1.25.1" > "$STATE_FILE"

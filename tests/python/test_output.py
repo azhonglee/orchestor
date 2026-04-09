@@ -1,4 +1,4 @@
-from symphony.output import render_output
+from orchestrator.output import render_output
 
 
 def test_render_output_returns_raw_text_when_requested() -> None:

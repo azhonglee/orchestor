@@ -3,11 +3,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from symphony.state import cmd_state_get
-from symphony.state import cmd_state_json
-from symphony.state import cmd_state_load
-from symphony.state import cmd_state_snapshot
-from symphony.state import state_extract_field
+from orchestrator.state import cmd_state_get
+from orchestrator.state import cmd_state_json
+from orchestrator.state import cmd_state_load
+from orchestrator.state import cmd_state_snapshot
+from orchestrator.state import state_extract_field
 
 
 def _write_state_fixture(tmp_path: Path, content: str) -> None:
@@ -67,8 +67,8 @@ def test_cmd_state_load_returns_state_shape_and_raw_lines(tmp_path: Path) -> Non
             "model_profile=fast",
             "commit_docs=null",
             "branching_strategy=phase",
-            "phase_branch_template=symphony/phase-{phase}-{slug}",
-            "milestone_branch_template=symphony/{milestone}-{slug}",
+            "phase_branch_template=orchestrator/phase-{phase}-{slug}",
+            "milestone_branch_template=orchestrator/{milestone}-{slug}",
             "parallelization=true",
             "research=true",
             "plan_checker=false",

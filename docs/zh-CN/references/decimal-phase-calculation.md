@@ -2,11 +2,11 @@
 
 为紧急插入计算下一个小数阶段编号。
 
-## 使用 python -m symphony
+## 使用 python -m orchestrator
 
 ```bash
 # 获取阶段 6 之后的下一个小数阶段
-python -m symphony phase next-decimal 6
+python -m orchestrator phase next-decimal 6
 ```
 
 输出：
@@ -32,14 +32,14 @@ python -m symphony phase next-decimal 6
 ## 提取值
 
 ```bash
-DECIMAL_INFO=$(python -m symphony phase next-decimal "${AFTER_PHASE}")
+DECIMAL_INFO=$(python -m orchestrator phase next-decimal "${AFTER_PHASE}")
 DECIMAL_PHASE=$(printf '%s\n' "$DECIMAL_INFO" | jq -r '.next')
 BASE_PHASE=$(printf '%s\n' "$DECIMAL_INFO" | jq -r '.base_phase')
 ```
 
 或使用 --raw 标志：
 ```bash
-DECIMAL_PHASE=$(python -m symphony phase next-decimal "${AFTER_PHASE}" --raw)
+DECIMAL_PHASE=$(python -m orchestrator phase next-decimal "${AFTER_PHASE}" --raw)
 # 返回: 06.1
 ```
 
@@ -57,7 +57,7 @@ DECIMAL_PHASE=$(python -m symphony phase next-decimal "${AFTER_PHASE}" --raw)
 小数阶段目录使用完整的小数编号：
 
 ```bash
-SLUG=$(python -m symphony generate-slug "$DESCRIPTION" --raw)
+SLUG=$(python -m orchestrator generate-slug "$DESCRIPTION" --raw)
 PHASE_DIR=".planning/phases/${DECIMAL_PHASE}-${SLUG}"
 mkdir -p "$PHASE_DIR"
 ```

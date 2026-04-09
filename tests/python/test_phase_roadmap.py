@@ -2,17 +2,17 @@ import sys
 import types
 from pathlib import Path
 
-PACKAGE_ROOT = Path(__file__).resolve().parents[2] / "src" / "symphony"
-if "symphony" not in sys.modules:
-    package = types.ModuleType("symphony")
+PACKAGE_ROOT = Path(__file__).resolve().parents[2] / "src" / "orchestrator"
+if "orchestrator" not in sys.modules:
+    package = types.ModuleType("orchestrator")
     package.__path__ = [str(PACKAGE_ROOT)]
-    sys.modules["symphony"] = package
+    sys.modules["orchestrator"] = package
 
-from symphony.phase import find_phase
-from symphony.phase import phase_next_decimal
-from symphony.phase import phase_plan_index
-from symphony.roadmap import roadmap_analyze
-from symphony.roadmap import roadmap_get_phase
+from orchestrator.phase import find_phase
+from orchestrator.phase import phase_next_decimal
+from orchestrator.phase import phase_plan_index
+from orchestrator.roadmap import roadmap_analyze
+from orchestrator.roadmap import roadmap_get_phase
 
 
 def write_text(path: Path, content: str) -> None:
@@ -28,7 +28,7 @@ def planning_root(tmp_path: Path, workstream: str | None = None) -> Path:
 
 
 def test_find_phase_resolves_workstream_scoped_directory(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     phase_dir = planning_root(tmp_path, "alpha") / "phases" / "01-discovery"
     write_text(phase_dir / "PLAN.md", "# Plan")
@@ -48,7 +48,7 @@ def test_find_phase_resolves_workstream_scoped_directory(tmp_path: Path, monkeyp
 
 
 def test_phase_next_decimal_uses_highest_existing_decimal(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     phases_dir = planning_root(tmp_path, "alpha") / "phases"
     for name in ("01-discovery", "01.3-wrap-up", "01.1-research", "01.2-build"):
@@ -65,7 +65,7 @@ def test_phase_next_decimal_uses_highest_existing_decimal(tmp_path: Path, monkey
 
 
 def test_phase_plan_index_groups_plans_by_wave_and_tracks_incomplete(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     phase_dir = planning_root(tmp_path, "alpha") / "phases" / "01-discovery"
     write_text(
@@ -138,13 +138,13 @@ def test_roadmap_get_phase_scopes_to_current_milestone_and_parses_section(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     ws_root = planning_root(tmp_path, "alpha")
     write_text(ws_root / "STATE.md", "---\nmilestone: v1.0\n---\n")
     write_text(
         ws_root / "ROADMAP.md",
-        """# Symphony Roadmap
+        """# Orchestrator Roadmap
 
 <details>
 ## Roadmap v0.9: Shipped
@@ -209,7 +209,7 @@ def test_roadmap_get_phase_reports_missing_detail_sections_as_malformed(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     ws_root = planning_root(tmp_path, "alpha")
     write_text(ws_root / "STATE.md", "---\nmilestone: v1.0\n---\n")
@@ -239,13 +239,13 @@ def test_roadmap_analyze_summarizes_current_milestone_and_disk_status(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
 
     ws_root = planning_root(tmp_path, "alpha")
     write_text(ws_root / "STATE.md", "---\nmilestone: v1.0\n---\n")
     write_text(
         ws_root / "ROADMAP.md",
-        """# Symphony Roadmap
+        """# Orchestrator Roadmap
 
 <details>
 ## Roadmap v0.9: Shipped

@@ -1,23 +1,23 @@
 # 模型配置
 
-模型配置控制每个 Symphony 代理使用哪个 Claude 模型。这允许平衡质量和 token 消耗。
+模型配置控制每个 Orchestrator 代理使用哪个 Claude 模型。这允许平衡质量和 token 消耗。
 
 ## 配置定义
 
 | 代理 | `quality` | `balanced` | `budget` |
 |-------|-----------|------------|----------|
-| symphony-planner | opus | opus | sonnet |
-| symphony-roadmapper | opus | sonnet | sonnet |
-| symphony-executor | opus | sonnet | sonnet |
-| symphony-phase-researcher | opus | sonnet | haiku |
-| symphony-project-researcher | opus | sonnet | haiku |
-| symphony-research-synthesizer | sonnet | sonnet | haiku |
-| symphony-debugger | opus | sonnet | sonnet |
-| symphony-codebase-mapper | sonnet | haiku | haiku |
-| symphony-verifier | sonnet | sonnet | haiku |
-| symphony-plan-checker | sonnet | sonnet | haiku |
-| symphony-integration-checker | sonnet | sonnet | haiku |
-| symphony-nyquist-auditor | sonnet | sonnet | haiku |
+| orchestrator-planner | opus | opus | sonnet |
+| orchestrator-roadmapper | opus | sonnet | sonnet |
+| orchestrator-executor | opus | sonnet | sonnet |
+| orchestrator-phase-researcher | opus | sonnet | haiku |
+| orchestrator-project-researcher | opus | sonnet | haiku |
+| orchestrator-research-synthesizer | sonnet | sonnet | haiku |
+| orchestrator-debugger | opus | sonnet | sonnet |
+| orchestrator-codebase-mapper | sonnet | haiku | haiku |
+| orchestrator-verifier | sonnet | sonnet | haiku |
+| orchestrator-plan-checker | sonnet | sonnet | haiku |
+| orchestrator-integration-checker | sonnet | sonnet | haiku |
+| orchestrator-nyquist-auditor | sonnet | sonnet | haiku |
 
 ## 配置理念
 
@@ -56,8 +56,8 @@
 {
   "model_profile": "balanced",
   "model_overrides": {
-    "symphony-executor": "opus",
-    "symphony-planner": "haiku"
+    "orchestrator-executor": "opus",
+    "orchestrator-planner": "haiku"
   }
 }
 ```
@@ -66,7 +66,7 @@
 
 ## 切换配置
 
-运行时：`$symphony-set-profile <profile>`
+运行时：`$oct-set-profile <profile>`
 
 项目默认值：在 `.planning/config.json` 中设置：
 ```json
@@ -77,17 +77,17 @@
 
 ## 设计理由
 
-**为什么 symphony-planner 使用 Opus？**
+**为什么 orchestrator-planner 使用 Opus？**
 规划涉及架构决策、目标分解和任务设计。这是模型质量影响最大的地方。
 
-**为什么 symphony-executor 使用 Sonnet？**
+**为什么 orchestrator-executor 使用 Sonnet？**
 执行者遵循明确的 PLAN.md 指令。计划已包含推理；执行只是实现。
 
 **为什么 balanced 中验证器使用 Sonnet（而非 Haiku）？**
 验证需要目标回溯推理 —— 检查代码是否**交付**了阶段承诺的内容，而不仅仅是模式匹配。Sonnet 处理得很好；Haiku 可能会遗漏细微的差距。
 
-**为什么 symphony-codebase-mapper 使用 Haiku？**
+**为什么 orchestrator-codebase-mapper 使用 Haiku？**
 只读探索和模式提取。不需要推理，只需从文件内容输出结构化结果。
 
 **为什么用 `inherit` 而不是直接传递 `opus`？**
-Claude Code 的 `"opus"` 别名映射到特定模型版本。组织可能阻止旧版 opus 而允许新版。Symphony 为 opus 级代理返回 `"inherit"`，使其使用用户在会话中配置的任何 opus 版本。这避免了版本冲突和静默回退到 Sonnet。
+Claude Code 的 `"opus"` 别名映射到特定模型版本。组织可能阻止旧版 opus 而允许新版。Orchestrator 为 opus 级代理返回 `"inherit"`，使其使用用户在会话中配置的任何 opus 版本。这避免了版本冲突和静默回退到 Sonnet。

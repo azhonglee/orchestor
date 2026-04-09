@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from io import StringIO
 
-from symphony_sdk.event_stream import SymphonyEventStream
-from symphony_sdk.transports.cli import CLITransport
-from symphony_sdk.transports.ws import WSTransport
+from oct_sdk.event_stream import OrchestratorEventStream
+from oct_sdk.transports.cli import CLITransport
+from oct_sdk.transports.ws import WSTransport
 
 
 class _CaptureTransport:
@@ -20,7 +20,7 @@ class _CaptureTransport:
 
 
 def test_event_stream_fanout_reaches_listeners_and_transports() -> None:
-    stream = SymphonyEventStream()
+    stream = OrchestratorEventStream()
     transport = _CaptureTransport()
     seen: list[dict[str, object]] = []
 

@@ -10,7 +10,7 @@ import sys
 def _load_install_module():
     repo_root = Path(__file__).resolve().parents[2]
     install_path = repo_root / "scripts" / "install.py"
-    spec = importlib.util.spec_from_file_location("symphony_install", install_path)
+    spec = importlib.util.spec_from_file_location("orchestrator_install", install_path)
     module = importlib.util.module_from_spec(spec)
     assert spec is not None
     assert spec.loader is not None
@@ -30,9 +30,9 @@ def test_build_hooks_block_emits_python_command(tmp_path: Path) -> None:
     block = module.build_hooks_block(tmp_path, "added")
 
     assert 'event = "SessionStart"' in block
-    assert "python -m symphony.hooks.update_check" in block
+    assert "python -m orchestrator.hooks.update_check" in block
     assert "PYTHONPATH=" in block
-    assert "# Symphony codex_hooks ownership: added" in block
+    assert "# Orchestrator codex_hooks ownership: added" in block
 
 
 def test_install_assets_copies_python_runtime(tmp_path: Path) -> None:
@@ -41,22 +41,22 @@ def test_install_assets_copies_python_runtime(tmp_path: Path) -> None:
 
     module.install_assets(repo_root, tmp_path)
 
-    assert (tmp_path / "symphony" / "python" / "symphony" / "hooks" / "update_check.py").exists()
-    assert (tmp_path / "symphony" / "python" / "symphony" / "cli.py").exists()
+    assert (tmp_path / "orchestrator" / "python" / "orchestrator" / "hooks" / "update_check.py").exists()
+    assert (tmp_path / "orchestrator" / "python" / "orchestrator" / "cli.py").exists()
 
 
 def test_generate_skill_emits_valid_frontmatter(tmp_path: Path) -> None:
     module = _load_install_module()
     repo_root = Path(__file__).resolve().parents[2]
 
-    module.generate_skill(repo_root / "commands" / "symphony" / "audit-uat.md", tmp_path)
+    module.generate_skill(repo_root / "commands" / "oct" / "audit-uat.md", tmp_path)
 
-    skill_path = tmp_path / "skills" / "symphony-audit-uat" / "SKILL.md"
+    skill_path = tmp_path / "skills" / "oct-audit-uat" / "SKILL.md"
     content = skill_path.read_text(encoding="utf-8")
 
-    assert content.startswith("---\nname: symphony-audit-uat\n")
+    assert content.startswith("---\nname: oct-audit-uat\n")
     assert 'description: "Cross-phase audit of all outstanding UAT and verification items"' in content
-    assert "Use `$symphony-audit-uat` when invoking this workflow." in content
+    assert "Use `$oct-audit-uat` when invoking this workflow." in content
 
 
 def test_install_config_only_manages_hooks_block(tmp_path: Path) -> None:
@@ -67,7 +67,7 @@ def test_install_config_only_manages_hooks_block(tmp_path: Path) -> None:
 
     config_text = (tmp_path / "config.toml").read_text(encoding="utf-8")
 
-    assert "# Symphony Agent Configuration" in config_text
+    assert "# Orchestrator Agent Configuration" in config_text
     assert "[agents." not in config_text
     assert 'event = "SessionStart"' in config_text
 
@@ -76,7 +76,7 @@ def test_python_module_entrypoint_runs_from_repo_root() -> None:
     repo_root = Path(__file__).resolve().parents[2]
 
     result = subprocess.run(
-        [sys.executable, "-m", "symphony", "--help"],
+        [sys.executable, "-m", "orchestrator", "--help"],
         cwd=repo_root,
         capture_output=True,
         text=True,
@@ -84,7 +84,7 @@ def test_python_module_entrypoint_runs_from_repo_root() -> None:
     )
 
     assert result.returncode == 0
-    assert "usage: python -m symphony" in result.stdout
+    assert "usage: python -m orchestrator" in result.stdout
 
 
 def test_install_shell_also_installs_editable_python_package(tmp_path: Path) -> None:

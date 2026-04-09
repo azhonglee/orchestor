@@ -5,9 +5,9 @@ import subprocess
 from io import StringIO
 from pathlib import Path
 
-import symphony.init as init_mod
-import symphony.verify as verify_mod
-from symphony.cli import CommandContext, extract_field, run_cli
+import orchestrator.init as init_mod
+import orchestrator.verify as verify_mod
+from orchestrator.cli import CommandContext, extract_field, run_cli
 
 
 def test_run_cli_prints_usage_for_help() -> None:
@@ -17,7 +17,7 @@ def test_run_cli_prints_usage_for_help() -> None:
     exit_code = run_cli(["--help"], stdout=stdout, stderr=stderr, environ={})
 
     assert exit_code == 0
-    assert "usage: python -m symphony" in stdout.getvalue()
+    assert "usage: python -m orchestrator" in stdout.getvalue()
     assert stderr.getvalue() == ""
 
 
@@ -99,7 +99,7 @@ def test_run_cli_passes_ws_to_handler_environment(tmp_path: Path) -> None:
     stderr = StringIO()
 
     def handler(_args: list[str], context: CommandContext) -> int:
-        context.stdout.write(context.environ["Symphony_WORKSTREAM"])
+        context.stdout.write(context.environ["ORCHESTRATOR_WORKSTREAM"])
         return 0
 
     exit_code = run_cli(
@@ -388,7 +388,7 @@ body
     monkeypatch.setattr(verify_mod, "REPO_ROOT", tmp_path, raising=False)
     agents_dir = tmp_path / "agents"
     agents_dir.mkdir()
-    (agents_dir / "symphony-planner.md").write_text("# planner\n", encoding="utf-8")
+    (agents_dir / "orchestrator-planner.md").write_text("# planner\n", encoding="utf-8")
 
     stdout = StringIO()
     stderr = StringIO()

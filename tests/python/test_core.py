@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from symphony.core import get_active_workstream, planning_dir, planning_paths, to_posix_path
+from orchestrator.core import get_active_workstream, planning_dir, planning_paths, to_posix_path
 
 
 def test_planning_dir_returns_hidden_planning_folder(tmp_path: Path) -> None:

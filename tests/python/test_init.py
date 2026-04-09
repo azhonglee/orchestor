@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 
-import symphony.init as init_mod
+import orchestrator.init as init_mod
 
 
 def _seed_agents(tmp_path: Path, monkeypatch) -> None:
@@ -140,7 +140,7 @@ def test_init_execute_phase_falls_back_to_roadmap_and_parses_requirements(
     assert result["phase_name"] == "Discovery"
     assert result["phase_slug"] == "discovery"
     assert result["phase_req_ids"] == "REQ-1, REQ-2"
-    assert result["branch_name"] == "symphony/phase-1-discovery"
+    assert result["branch_name"] == "orchestrator/phase-1-discovery"
     assert result["executor_model"] == "sonnet"
     assert result["verifier_model"] == "sonnet"
     assert result["state_path"] == ".planning/STATE.md"
@@ -345,7 +345,7 @@ def test_init_phase_op_reports_artifacts_and_workstream(
     )
     _write_roadmap(workstream_dir)
     (planning_dir / "active-workstream").write_text("alpha\n", encoding="utf-8")
-    monkeypatch.setenv("Symphony_WORKSTREAM", "alpha")
+    monkeypatch.setenv("ORCHESTRATOR_WORKSTREAM", "alpha")
     phase_dir = workstream_dir / "phases" / "01-discovery"
     phase_dir.mkdir(parents=True)
     for filename in ("01-PLAN.md", "01-RESEARCH.md", "01-CONTEXT.md", "01-REVIEWS.md"):
@@ -465,8 +465,8 @@ def test_init_manager_reports_recommendations_and_waiting_signal(
     tmp_path: Path, monkeypatch
 ) -> None:
     codex_home = tmp_path / "codex-home"
-    (codex_home / "symphony").mkdir(parents=True)
-    (codex_home / "symphony" / "VERSION").write_text("1.0.0\n", encoding="utf-8")
+    (codex_home / "orchestrator").mkdir(parents=True)
+    (codex_home / "orchestrator" / "VERSION").write_text("1.0.0\n", encoding="utf-8")
     monkeypatch.setenv("CODEX_HOME", str(codex_home))
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
 
@@ -492,7 +492,7 @@ def test_init_manager_reports_recommendations_and_waiting_signal(
     assert result["all_complete"] is False
     assert result["waiting_signal"] == {"state": "waiting"}
     assert result["recommended_actions"][0]["action"] == "discuss"
-    assert result["recommended_actions"][0]["command"] == "$symphony-discuss-phase 2"
+    assert result["recommended_actions"][0]["command"] == "$oct-discuss-phase 2"
     assert result["phases"][0]["display_name"] == "Discovery"
 
 
@@ -515,7 +515,7 @@ def test_init_new_workspace_reports_child_repos_and_git_availability(
     result = init_mod.cmd_init_new_workspace(project_root)
 
     assert result["project_root"] == str(project_root)
-    assert result["default_workspace_base"].endswith("symphony-workspaces")
+    assert result["default_workspace_base"].endswith("orchestrator-workspaces")
     assert result["child_repo_count"] == 2
     assert [repo["name"] for repo in result["child_repos"]] == ["alpha", "beta"]
     assert result["child_repos"][0]["has_uncommitted"] is True
@@ -530,7 +530,7 @@ def test_init_list_workspaces_lists_workspace_manifest(
 ) -> None:
     _seed_agents(tmp_path, monkeypatch)
     monkeypatch.setattr(init_mod.Path, "home", lambda: tmp_path)
-    workspace_base = tmp_path / "symphony-workspaces"
+    workspace_base = tmp_path / "orchestrator-workspaces"
     workspace_dir = workspace_base / "alpha"
     workspace_dir.mkdir(parents=True)
     (workspace_dir / "WORKSPACE.md").write_text(
@@ -564,7 +564,7 @@ def test_init_remove_workspace_parses_repos_and_dirty_repos(
 ) -> None:
     _seed_agents(tmp_path, monkeypatch)
     monkeypatch.setattr(init_mod.Path, "home", lambda: tmp_path)
-    workspace_base = tmp_path / "symphony-workspaces"
+    workspace_base = tmp_path / "orchestrator-workspaces"
     workspace_dir = workspace_base / "alpha"
     repo_dir = workspace_dir / "service-a"
     repo_dir.mkdir(parents=True)

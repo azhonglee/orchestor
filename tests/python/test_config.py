@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from symphony.config import CONFIG_DEFAULTS
-from symphony.config import load_config
+from orchestrator.config import CONFIG_DEFAULTS
+from orchestrator.config import load_config
 
 
 def test_config_defaults_include_task2_flags() -> None:
@@ -112,7 +112,7 @@ def test_load_config_defaults_commit_docs_to_false_when_planning_is_gitignored(
     config_path.mkdir()
     (config_path / "config.json").write_text("{}")
 
-    monkeypatch.setattr("symphony.config.is_git_ignored", lambda *_args, **_kwargs: True)
+    monkeypatch.setattr("orchestrator.config.is_git_ignored", lambda *_args, **_kwargs: True)
 
     config = load_config(tmp_path)
 
@@ -124,7 +124,7 @@ def test_load_config_preserves_explicit_null_commit_docs(tmp_path: Path, monkeyp
     config_path.mkdir()
     (config_path / "config.json").write_text('{"planning": {"commit_docs": null}}')
 
-    monkeypatch.setattr("symphony.config.is_git_ignored", lambda *_args, **_kwargs: True)
+    monkeypatch.setattr("orchestrator.config.is_git_ignored", lambda *_args, **_kwargs: True)
 
     config = load_config(tmp_path)
 
